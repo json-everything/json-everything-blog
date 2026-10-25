@@ -179,6 +179,9 @@ defaults:
 
 sass:
   style: compressed
+  # Chirpy 5.x still uses Sass @import internally; silence that deprecation until the theme is upgraded
+  quiet_deps: true
+  silence_deprecations: [import]
 
 compress_html:
   clippings: all

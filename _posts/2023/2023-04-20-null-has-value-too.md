@@ -47,7 +47,7 @@ It all still works.
 
 ## It begins to go wrong
 
-One of the features of the `JsonNode` API is that you can find out where in the JSON structure a particular value exists by calling its `.GetPath()` method.  This method returns a JSON Path (BTW, [wrong construct](/posts/paths-and-pointers)) that starts from the root JSON value and leads to the value you have.  That can be pretty handy.
+One of the features of the `JsonNode` API is that you can find out where in the JSON structure a particular value exists by calling its `.GetPath()` method.  This method returns a JSON Path (BTW, [wrong construct]({% post_url 2023/2023-04-16-paths-and-pointers %})) that starts from the root JSON value and leads to the value you have.  That can be pretty handy.
 
 Now, what happens when you use this method to find out where a `null` was?  (Note that `.GetPath()` isn't an extension method.)
 

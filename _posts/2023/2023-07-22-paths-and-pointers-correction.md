@@ -6,11 +6,11 @@ toc: true
 pin: false
 ---
 
-In my [post](/posts/paths-and-pointers/) comparing JSON Path and JSON Pointer, I made the following claim:
+In my [post]({% post_url 2023/2023-04-16-paths-and-pointers %}) comparing JSON Path and JSON Pointer, I made the following claim:
 
 > A JSON Pointer can be expressed as a JSON Path only when all of its segments are non-numeric keys.
 
-Thinking about this a bit more in the context of the [upcoming JSON Path specification](/posts/json-path-spec/), I realized that this only considers JSON Path segments that have one selector.  If we allow for multiple selectors, and the specification does, then we can write `/foo/2/bar` as:
+Thinking about this a bit more in the context of the [upcoming JSON Path specification]({% post_url 2023/2023-05-02-json-path-spec %}), I realized that this only considers JSON Path segments that have one selector.  If we allow for multiple selectors, and the specification does, then we can write `/foo/2/bar` as:
 
 ```jsonpath
 $.foo[2,'2'].bar

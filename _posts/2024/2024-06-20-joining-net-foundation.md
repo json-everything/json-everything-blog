@@ -67,7 +67,7 @@ Then there are some housekeeping things for the repos and their public announcem
 <p class="video-caption">I like this ship! You know, it's exciting! - <strong>Star Trek, 2009</strong></p>
 </div>
 
-The future is bright for the project.  I expect to be working mostly on the new [learning site](/posts/learn-json-everything) by adding more lessons for _JsonSchema.Net_ and the other libraries.
+The future is bright for the project.  I expect to be working mostly on the new [learning site]({% post_url 2024/2024-06-10-learn-json-everything %}) by adding more lessons for _JsonSchema.Net_ and the other libraries.
 
 I've been working hard over in JSON-Schema-Land getting the spec ready for its next release.  Keep an eye out on the [JSON Schema blog](https://json-schema.org/blog) for news about that.
 

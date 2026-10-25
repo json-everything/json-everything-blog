@@ -6,7 +6,7 @@ toc: true
 pin: false
 ---
 
-[Last time](/posts/better-json-pointer/), I took you through the developer's journey I had while updating _JsonPointer.Net_ and how taking time to really consider my new architecture resulted in completely overhauling the library a second time before publishing it, which yielded a much better outcome.
+[Last time]({% post_url 2024/2024-04-30-better-json-pointer %}), I took you through the developer's journey I had while updating _JsonPointer.Net_ and how taking time to really consider my new architecture resulted in completely overhauling the library a second time before publishing it, which yielded a much better outcome.
 
 In this post, I'd like to go over some of the more technical things I learned trying to make the library consume less memory.
 

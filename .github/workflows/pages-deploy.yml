@@ -45,6 +45,32 @@ jobs:
           ruby-version: 3.2   # reads from a '.ruby-version' or '.tools-version' file if 'ruby-version' is omitted
           bundler-cache: true
 
+      - name: Get sponsor data
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::GENERATE_SPONSOR_LIST secret not set; using committed _data/sponsors.json"
+            exit 0
+          fi
+          gh api graphql -f query='
+            query {
+              user(login: "gregsdennis") {
+                sponsorshipsAsMaintainer(first: 100, includePrivate: false, activeOnly: true) {
+                  nodes {
+                    sponsorEntity {
+                      ... on User { login avatarUrl }
+                      ... on Organization { login avatarUrl }
+                    }
+                  }
+                }
+              }
+            }' \
+            --jq '[.data.user.sponsorshipsAsMaintainer.nodes[].sponsorEntity | select(.login != null)]
+                  | reduce .[] as $s ([]; if any(.[]; (.login | ascii_downcase) == ($s.login | ascii_downcase)) then . else . + [$s] end)' \
+            > _data/sponsors.json
+          cat _data/sponsors.json
+        env:
+          GH_TOKEN: ${{ secrets.GENERATE_SPONSOR_LIST }}
+
       - name: Build site
         run: bundle exec jekyll b -d "_site${{ steps.pages.outputs.base_path }}"
         env:

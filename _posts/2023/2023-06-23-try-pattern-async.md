@@ -5,7 +5,7 @@ tags: [try-parse, async, patterns, .net]
 toc: true
 pin: false
 ---
-Something I ran across while [converting _JsonSchema.Net_ from synchronous to asynchronous](/posts/json-schema-async) is that the "try" method pattern doesn't work in an async context.  This post explores the pattern and attempts to explain what happens when we try make the ​method async.
+Something I ran across while [converting _JsonSchema.Net_ from synchronous to asynchronous]({% post_url 2023/2023-06-16-json-schema-async %}) is that the "try" method pattern doesn't work in an async context.  This post explores the pattern and attempts to explain what happens when we try make the ​method async.
 
 ## What is the "try" method pattern?
 
@@ -30,7 +30,7 @@ Here, the return value is a success indicator, and the parsed value is passed as
 > Ideally, this method does more than just wrapping `Parse()` in a _try/catch_ for you.  Instead, it should reimplemented the parsing logic to not throw an exception in the first place.  However, calling `TryParse()` from `Parse()` and throwing on a failure is the ideal setup for this pair of methods if you want to re-use logic.
 {: .prompt-info }
 
-This pattern is very common for parsing, but it can be used for other operations as well.  For example, _JsonPointer.Net_ uses this pattern for evaluating `JsonNode` instances because of [.Net's decision to unify .Net-null and JSON-null](/posts/null-has-value-too).  There needs to be a distinction between "the value doesn't exist" and "the value was found and is null," and a `.TryEvaluate()` method allows this.
+This pattern is very common for parsing, but it can be used for other operations as well.  For example, _JsonPointer.Net_ uses this pattern for evaluating `JsonNode` instances because of [.Net's decision to unify .Net-null and JSON-null]({% post_url 2023/2023-04-20-null-has-value-too %}).  There needs to be a distinction between "the value doesn't exist" and "the value was found and is null," and a `.TryEvaluate()` method allows this.
 
 ## Why would I need to make this pattern async?
 

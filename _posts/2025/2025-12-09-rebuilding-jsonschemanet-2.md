@@ -8,7 +8,7 @@ pin: false
 
 _JsonSchema.Net_ has just undergone a major overhaul.  It's now faster, it uses less memory, it's easier to extend, and it's just more pleasant to work with.
 
-In the [previous post](/posts/rebuilding-jsonschemanet-1), I discussed the motivations behind the change and the architectural concepts applied.  In this post, I'll get into the technical bits.
+In the [previous post]({% post_url 2025/2025-12-08-rebuilding-jsonschemanet-1 %}), I discussed the motivations behind the change and the architectural concepts applied.  In this post, I'll get into the technical bits.
 
 ## The status quo
 

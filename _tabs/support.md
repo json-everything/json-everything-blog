@@ -12,7 +12,8 @@ The following kind individuals and organizations currently support Greg:
 
 <div class="sponsors" markdown=1>
 
-[![@xqrzd](https://github.com/xqrzd.png)](https://github.com/xqrzd)
-[![@ChilliCream](https://github.com/ChilliCream.png)](https://github.com/ChilliCream)
+{% for sponsor in site.data.sponsors -%}
+[![@{{ sponsor.login }}]({{ sponsor.avatarUrl }})](https://github.com/{{ sponsor.login }})
+{% endfor %}
 
 </div>

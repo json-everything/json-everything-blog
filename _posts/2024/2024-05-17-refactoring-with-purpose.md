@@ -29,9 +29,9 @@ It was time to fix this.
 
 ## A better way
 
-About a month ago, I ran through an experiment to see if I could make a JSON Schema library (from scratch) that didn't have an object model.  This came out of [reworking my JSON Logic library](/posts/logic-without-models) to do the same.
+About a month ago, I ran through an experiment to see if I could make a JSON Schema library (from scratch) that didn't have an object model.  This came out of [reworking my JSON Logic library]({% post_url 2024/2024-04-17-logic-without-models %}) to do the same.
 
-> The results of this experiment can be found in the [`schema/experiment-modelless-schema`](https://github.com/gregsdennis/json-everything/tree/schema/experiment-modelless-schema) branch, if you want to have a look.  There's a new static `JsonSchema.Evaluate()` method that calls each keyword via a new `IKeywordHandler` interface.  While the single run performance is great, it can't compete at scale with the [static analysis](/posts/new-json-schema-net) that was introduced a few versions ago.
+> The results of this experiment can be found in the [`schema/experiment-modelless-schema`](https://github.com/gregsdennis/json-everything/tree/schema/experiment-modelless-schema) branch, if you want to have a look.  There's a new static `JsonSchema.Evaluate()` method that calls each keyword via a new `IKeywordHandler` interface.  While the single run performance is great, it can't compete at scale with the [static analysis]({% post_url 2023/2023-07-26-new-json-schema-net %}) that was introduced a few versions ago.
 {: .prompt-info }
 
 In building the experiment, I had to rebuild things like the schema and keyword registries, and I discovered that I could do a lot of the analysis that yielded the above information at registration time.  This meant that I wasn't trying to get this data during evaluation, which is what lead to the stark increase in performance for single evaluations.
@@ -224,7 +224,7 @@ Thanks for reading through this series of posts covering the latest set of impro
 
 I've recently set up my [GitHub Sponsors page](https://github.com/sponsors/gregsdennis), so if you or your company find my work useful, I'd be eternally grateful if you signed up for a monthly contribution.
 
-When you sign up at any level, you'll be listed in the sponsors section on that page as well as the new [Support page](/support) on this blog.  Higher levels can get social media shoutouts as well as inclusion in the sponsors bubble cloud at the bottom of the [json-everything.net](https://json-everything.net) landing page (which will show up as soon as I have such a sponsor).
+When you sign up at any level, you'll be listed in the sponsors section on that page as well as the new [Support page]({% link _tabs/support.md %}) on this blog.  Higher levels can get social media shoutouts as well as inclusion in the sponsors bubble cloud at the bottom of the [json-everything.net](https://json-everything.net) landing page (which will show up as soon as I have such a sponsor).
 
 Thanks again.
 

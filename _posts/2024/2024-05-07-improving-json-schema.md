@@ -6,7 +6,7 @@ toc: true
 pin: false
 ---
 
-In the last two posts, I talked about the [improvements to _JsonPointer.Net_](/posts/better-json-pointer/) and some of the [memory management tools](/posts/lesson-in-memory-mgmt/) I used to enact those improvements.
+In the last two posts, I talked about the [improvements to _JsonPointer.Net_]({% post_url 2024/2024-04-30-better-json-pointer %}) and some of the [memory management tools]({% post_url 2024/2024-05-03-lesson-in-memory-mgmt %}) I used to enact those improvements.
 
 In this post, I'd like to start talking about some of the changes I made to _JsonSchema.Net_ for v7.0.0.  Rather than just showing the final result, I'll be taking you through the journey of changing the code because I think it's important to share the iterative development process.  Designs don't just come to us complete.  We have an idea first, and through trying to implement that idea, we find and work around caveats and gotchas that eventually lead us to the final solution.
 
@@ -34,7 +34,7 @@ My first process for making improvements was running the test suite with Resharp
 
 ## `PopulateConstraint()`
 
-The primary source for allocations was from this `JsonSchema`-private method, which is responsible for actually building out the schema constraint for the `JsonSchema` instance, including all of the constraints for the keywords and their subschemas.  This is the hub for all of the [static analysis](/posts/new-json-schema-net/).
+The primary source for allocations was from this `JsonSchema`-private method, which is responsible for actually building out the schema constraint for the `JsonSchema` instance, including all of the constraints for the keywords and their subschemas.  This is the hub for all of the [static analysis]({% post_url 2023/2023-07-26-new-json-schema-net %}).
 
 In this method, I was allocating several `List<T>`s and arrays that were only used within the scope of the method and then released.  I also relied heavily on LINQ methods to create multiple collections to help me manage which keywords need to be evaluated (based on the schema version and dialect being used).  Then I'd run through two loops, one for the keywords to process and one to collect the rest as annotations.
 

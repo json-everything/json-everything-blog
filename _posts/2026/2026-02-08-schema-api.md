@@ -7,7 +7,7 @@ pin: false
 excerpt: Learn how you can build JSON Schema model validation directly into your ASP.Net pipelines!
 ---
 
-In a [previous post](/posts/json-schema-aspdotnet), I talked about using JSON Schema validation in the ASP.Net pipeline.  It utilizes schema generation, model binding, and filters to automatically validate controller payloads and return a 400 (Bad Request) with a [problem details](https://datatracker.ietf.org/doc/html/rfc7807) response.
+In a [previous post]({% post_url 2025/2025-08-07-json-schema-aspdotnet %}), I talked about using JSON Schema validation in the ASP.Net pipeline.  It utilizes schema generation, model binding, and filters to automatically validate controller payloads and return a 400 (Bad Request) with a [problem details](https://datatracker.ietf.org/doc/html/rfc7807) response.
 
 Now, that functionality is available to you as _JsonSchema.Net.Api_!  In this post we'll cover how to set up this package and what it does.
 
