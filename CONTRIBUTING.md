@@ -10,7 +10,12 @@ Channels for community engagement (where I'll be looking) include:
 
 ## Submitting PRs
 
-Please be sure that an issue has been opened to allow for proper discussion before submitting a PR.  If the project maintainers decide _not_ to merge your PR, you might feel you've wasted your time, and no one wants that.
+If you're unsure whether a change is wanted, please open an issue first so it can be discussed.  This is usually the case for new posts and changes to the site's layout or behavior.  Once you've opened an issue, please wait for that discussion before submitting a PR.
+
+If you're confident in the change, feel free to open a PR directly.  Be aware that it may be declined if it's not a direction the project wishes to take.  A PR without an issue must include the information the issue would have contained, so fill in the _Background_ section of the PR template.
+
+> [!IMPORTANT]
+> Use the [template provided](https://github.com/json-everything/json-everything-blog/blob/main/.github/pull_request_template.md), even if submitting PRs with the CLI or API.  .Net Foundation requires that all contributors have read and follow this guide and the [Code of Conduct](https://github.com/json-everything/json-everything-blog/blob/main/CODE_OF_CONDUCT.md).  PRs that do not follow these guidelines may be closed without merging, even if they pass the build and add genuine value.
 
 # Development
 
@@ -34,4 +39,4 @@ While I do have an `.editorconfig` that most editors should respect, please feel
 
 Anything in the [issues](https://github.com/json-everything/json-everything-docs/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) with a `help wanted` label is something that could benefit from a volunteer or two.
 
-Outside of this, PRs are welcome.  For larger changes, it's preferred that there be some discussion in an issue before a PR is submitted.  Mainly, I don't want you to feel like you've wasted your time if changes are requested or the PR is ultimately closed unmerged.
+Outside of this, PRs are welcome.  See [Submitting PRs](#submitting-prs) for when to open an issue first.
